@@ -34,6 +34,7 @@ jobs:
           sed '1s/4 6/4 5/; /^C D 1$/d' testdata/sample.in > modified.in
           cat modified.in
           ./campus < modified.in
+                    # End of tests
           
           
           
