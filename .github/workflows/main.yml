@@ -1,0 +1,30 @@
+name: Algorithms Tests
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compiler version
+        run: g++ --version
+
+      - name: Build program
+        run: g++ -std=c++17 -Wall -Wextra main.cpp Algorithms.cpp -o campus
+
+      - name: Build tests
+        run: g++ -std=c++17 -Wall -Wextra tests.cpp Algorithms.cpp -o tests
+
+      - name: Run automated tests
+        run: ./tests
+
+      - name: Check sample output
+        run: |
+          ./campus < testdata/sample.in > actual.out
+          cat actual.out
+          diff -u testdata/sample.out actual.out
