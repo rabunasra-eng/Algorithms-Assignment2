@@ -27,4 +27,18 @@ jobs:
         run: |
           ./campus < testdata/sample.in > actual.out
           cat actual.out
-          diff -u testdata/sample.out actual.out
+          diff testdata/sample.out actual.out
+
+      - name: Test after removing edge
+        run: |
+          sed '1s/4 6/4 5/; /^C D 1$/d' testdata/sample.in > modified.in
+          cat modified.in
+          ./campus < modified.in
+          
+          
+          
+          
+          
+          
+          
+          mpus < modified.in
